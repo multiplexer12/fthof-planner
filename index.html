@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <title>FtHoF Planner</title>
+        <meta />
+    </head>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+            border: 1px solid rgb(0 0 0);
+            
+        }
+        th,td {
+            border: 1px solid rgb(0 0 0);
+            padding: 0.2em;
+            width: 7em;
+        }
+        
+    </style>
+
+    <script src="main.js" defer>
+    </script>
+
+    <body>
+        <h1>Prototype FtHoF Planner</h1>
+        
+        <h2>Game seed</h2>
+
+        <button>Import save</button>
+
+        <p>Seed <input type="text" name="gameSeed" id="gameSeed" maxlength="5" minlength="5"/></p> 
+        <p>Spells casted (all time) <input type="number" name="spellsCasted" id="spellsCasted" step="1"/></p> 
+
+        <button id="update" onclick="planFtHoF()">Update save</button>
+
+        <h2>Options</h2>
+
+        <p>Lookahead length <input type="number" name="lookahead" id="lookahead"/> </p>
+
+        <p><input type="checkbox" name="dfBuffActive" id="dfBuffActive" /> Dragonflight buff active </p>
+        
+        <table>
+            <tbody id="outcomes">
+            <tr>
+                <th>Spell no.</th>
+                <th>GFD Random seed</th>
+                <th>Success outcome (No c   hange)</th>
+                <th>Backfire outcome (No change)</th>
+                <th>Success outcome (One change)</th>
+                <th>Backfire outcome (One change)</th>
+                <th>Gambler's Dream (TBA)</th>
+            </tr>
+            </tbody>
+        </table>
+    </body>
+
+    
+</html>
