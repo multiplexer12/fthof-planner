@@ -1,5 +1,5 @@
 function decodeSave(savefile) {
-    let savefile = savefile.replaceAll("%21END%21","").replaceAll("%3D","");
+    savefile = savefile.replaceAll("%21END%21","").replaceAll("%3D","");
     return atob(savefile).split("|");
 };
 
