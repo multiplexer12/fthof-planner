@@ -19,7 +19,7 @@ function grabSeed(decodedSavefile){
 
 function importSavePrompt() {
     save = prompt("Paste your save here")
-    decoded = decode(save)
+    decoded = decodeSave(save)
 
     grimoireData = grabSeed(decoded)
     seed.value = grimoireData[0]
