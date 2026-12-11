@@ -1,27 +1,27 @@
 function decodeSave(savefile) {
-    savefile = savefile.replaceAll("%21END%21","").replaceAll("%3D","");
+    let savefile = savefile.replaceAll("%21END%21","").replaceAll("%3D","");
     return atob(savefile).split("|");
 };
 
 function grabSeed(decodedSavefile){
     // this is dark magic, I hope to never have to debug this again
 
-    seed = decodedSavefile[2].split(";")[4] ;
+    let seed = decodedSavefile[2].split(";")[4] ;
 
-    buildingsSave = decodedSavefile[5].split(";");
+    let buildingsSave = decodedSavefile[5].split(";");
 
-    wtSave = buildingsSave[7].split(",");
-    grimoireSave = wtSave[4].split(" ");
-    totalSpellsCasted = grimoireSave[2];
+    let wtSave = buildingsSave[7].split(",");
+    let grimoireSave = wtSave[4].split(" ");
+    let totalSpellsCasted = grimoireSave[2];
 
     return [seed,totalSpellsCasted]
 }
 
 function importSavePrompt() {
-    save = prompt("Paste your save here")
-    decoded = decodeSave(save)
+    let save = prompt("Paste your save here")
+    let decoded = decodeSave(save)
 
-    grimoireData = grabSeed(decoded)
+    let grimoireData = grabSeed(decoded)
     seed.value = grimoireData[0]
     spellsCastTotal.value = grimoireData[1]
 
