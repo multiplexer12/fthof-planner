@@ -29,7 +29,7 @@
         
         <h2>Game seed</h2>
 
-        <button onclick="importSavePrompt()">Import save (WIP)</button>
+        <button onclick="importSavePrompt()">Import save</button>
 
         <p>Seed <input type="text" name="gameSeed" id="gameSeed" maxlength="5" minlength="5"/></p> 
         <p>Spells casted (all time) <input type="number" name="spellsCasted" id="spellsCasted" step="1"/></p> 
@@ -43,6 +43,14 @@
         <p><input type="checkbox" name="dfBuffActive" id="dfBuffActive" /> Dragonflight buff active </p>
         
         <table>
+            <colgroup>
+                <col id="spellIndexCol"/>
+                <col id="rsCol"/>
+                <col id="success0Col">
+                <col id="success1Col">
+                <col id="backfire0Col">
+                <col id="backfire1Col">
+            </colgroup>
             <tbody id="outcomes">
             <tr>
                 <th>Spell #</th>
@@ -51,7 +59,7 @@
                 <th>Success outcome (One change)</th>
                 <th>Backfire outcome (No change)</th>
                 <th>Backfire outcome (One change)</th>
-                <th>Gambler's Dream (TBA)</th>
+                <th>Gambler's Dream</th>
             </tr>
             </tbody>
         </table>
