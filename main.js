@@ -30,16 +30,15 @@ function computeFthof(spellsCast,dfActive,seed,failChance) {
     rowOutput.push(String(gfdrs).slice(0,7));
 
     // pre running random calls
-
-    let call2Result = Math.random();
-    let call3Result = Math.random();
-    let call4Result = Math.random();
-    let call5Result = Math.random();
-    let call6Result = Math.random();
-    let call7Result = Math.random();
-    let call8Result = Math.random();
-    let call9Result = Math.random();
     
+    const call2Result = Math.random();
+    const call3Result = Math.random();
+    const call4Result = Math.random();
+    const call5Result = Math.random();
+    const call6Result = Math.random();
+    const call7Result = Math.random();
+    const call8Result = Math.random();
+    const call9Result = Math.random();
 
     // success
     let successChoices = [];let seasonSuccessChoices = []
