@@ -34,31 +34,38 @@
         <p>Seed <input type="text" name="gameSeed" id="gameSeed" maxlength="5" minlength="5"/></p> 
         <p>Spells casted (all time) <input type="number" name="spellsCasted" id="spellsCasted" step="1"/></p> 
 
-        <button id="update" onclick="planFtHoF()">Update save</button>
+        <button id="update" onclick="planFtHoF()">Plan!</button>
 
         <h2>Options</h2>
 
         <p>Lookahead length <input type="number" name="lookahead" id="lookahead"/> </p>
 
-        <p><input type="checkbox" name="dfBuffActive" id="dfBuffActive" /> Dragonflight buff active </p>
-        
+        <p>Dragonflight buff active <input type="checkbox" name="dfBuffActive" id="dfBuffActive" /></p>
+        <p>Onscreen GCs <input type="number" name="onscreens" id="onscreens" step="1"/></p>
+        <p>Diminish Ineptitude effect
+            <select name="DI" id="diSelect">
+                <option value="0">None</option>
+                <option value="1">Success</option>
+                <option value="-1">Backfire</option>
+            </select>
+        </p>
+
+        <p>Supreme Intellect <input type="checkbox" name="si" id="siSlotted"/> Reality Bending <input type="checkbox" name="rb" id="rbSlotted"/> </p>    
+
         <table>
             <colgroup>
                 <col id="spellIndexCol"/>
                 <col id="rsCol"/>
-                <col id="success0Col">
-                <col id="success1Col">
-                <col id="backfire0Col">
-                <col id="backfire1Col">
+                <col id="0ChangeCol">
+                <col id="1ChangeCol">
+
             </colgroup>
             <tbody id="outcomes">
             <tr>
                 <th>Spell #</th>
                 <th>GFD Random seed</th>
-                <th>Success outcome (No change)</th>
-                <th>Success outcome (One change)</th>
-                <th>Backfire outcome (No change)</th>
-                <th>Backfire outcome (One change)</th>
+                <th>No change</th>
+                <th>One change  </th>
                 <th>Gambler's Dream</th>
             </tr>
             </tbody>

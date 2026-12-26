@@ -6,6 +6,11 @@ const spellsCastTotal = document.getElementById("spellsCasted");
 const lookaheadLength = document.getElementById("lookahead");
 const hasDF = document.getElementById("dfBuffActive");
 
+const onscreens = document.getElementById("onscreens")
+const si = document.getElementById("siSlotted");
+const rb = document.getElementById("rbSlotted");
+const di = document.getElementById("diSelect");
+
 lookaheadLength.textContent = 30;
 
 //seeded random function, courtesy of http://davidbau.com/archives/2010/01/30/random_seeds_coded_hints_and_quintillions.html
@@ -13,7 +18,9 @@ lookaheadLength.textContent = 30;
 
 function fixedChoose(arr,x) {return arr[Math.floor(x*arr.length)];}
 
-function computeFthof(spellsCast,dfActive,seed) { 
+
+// get FtHof outcomes. Outputs in the format [gfdrs,out1,out2,backfire1,backfire2,failStatus]
+function computeFthof(spellsCast,dfActive,seed,failChance) { 
     // see https://docs.google.com/document/d/16ZWUuF56qWjqXCEVhADkV7ImFEBk75YH-OEbMV0elDg for more info on calls and Fthof
     rowOutput = [];
 
@@ -32,6 +39,7 @@ function computeFthof(spellsCast,dfActive,seed) {
     let call7Result = Math.random();
     let call8Result = Math.random();
     let call9Result = Math.random();
+    
 
     // success
     let successChoices = [];let seasonSuccessChoices = []
@@ -76,6 +84,12 @@ function computeFthof(spellsCast,dfActive,seed) {
     rowOutput.push(fixedChoose(backfireChoices,call7Result));
     rowOutput.push(fixedChoose(seasonBackfireChoices,call8Result));
 
+    
+    if (gfdrs > 1-failChance){rowOutput.push(true)} else {rowOutput.push(false)}
+
+    const backfireThreshold = Math.ceil(Math.max((1-0.15-gfdrs)/0.15,0))
+    rowOutput.push(backfireThreshold)
+
     return rowOutput
 };
 
@@ -98,10 +112,41 @@ function computegfd(spellsCast,seed) {
     let outcome = fixedChoose(spells,gfdrs);
     Math.seedrandom();
     return outcome
-}; // todo: add gfd column
+};
+
+function getFthofFail(onscreen=0,si=false,rb=false,di=0){
+    let failChance = 0.15;
+
+    if (di == 1) {failChance *= 0.1};
+    if (di == -1) {failChance *= 5};
+
+    const auraMult = 1 + (si?0.1:0) + (rb?0.01:0)
+
+    failChance *= auraMult
+
+    failChance += onscreen*0.15
+
+    return failChance
+}
+
+function formatRows(outRow) {
+    let noChangeDisplay
+    let oneChangeDisplay
+    
+    if (outRow[5] == false){
+        noChangeDisplay = outRow[1] + (outRow[3] == "elder frenzy"?(" (EF)"):"") + (outRow[3] == "free sugar lump"?(" (lump)"):"")
+        oneChangeDisplay = outRow[2] + (outRow[4] == "elder frenzy"?(" (EF)"):"") + (outRow[4] == "free sugar lump"?(" (lump)"):"")
+    } ;
+    if (outRow[5] == true){
+        noChangeDisplay = outRow[3] + (outRow[1] == "building special"?(" (BS)"):"") + (outRow[1] == "free sugar lump"?(" (lump)"):"")
+        oneChangeDisplay = outRow[4] + (outRow[2] == "building special"?(" (BS)"):"") + (outRow[2] == "free sugar lump"?(" (lump)"):"")
+    };
+
+    return [`${outRow[0]} (${outRow[6]} onscreens)`,noChangeDisplay,oneChangeDisplay]
+};
 
 function computeAndDisplayRows(spells,lookahead,dfActive,gameSeed) {
-    // const failChance = getFailChance() 
+    const failChance = getFthofFail(onscreens.valueAsNumber,si.checked,rb.checked,di.value) 
     
     console.log(spells,lookahead,dfActive);
     let rows = outcomeTable.getElementsByTagName("tr");
@@ -109,32 +154,23 @@ function computeAndDisplayRows(spells,lookahead,dfActive,gameSeed) {
     for (let i = rows.length; i > 1; i--) {outcomeTable.removeChild(rows[i-1]);};
     console.log("rows cleared");
 
-    for (i = 0; (i <= lookahead); i++){
+   // replace with new row implementation
 
-        outcomeRow = computeFthof((i+spells),dfActive,gameSeed);
+    for (let i = 0; i < lookahead; i++){
+        let row = formatRows(computeFthof(i+spells,dfActive,gameSeed,failChance));
+        row.push(computegfd(i+spells,gameSeed));
+
+        tableRow = outcomeTable.insertRow()
+
+        tableRow.insertCell().textContent = (i+spells)
+
+        row.forEach((element) => {tableRow.insertCell().textContent = element});
         
-        console.log(outcomeRow);
-        let rowDisplay = document.createElement("tr");  
-
-        spellIndex = document.createElement("th");
-        spellIndex.textContent = i+spells+1;
-        rowDisplay.appendChild(spellIndex);
-
-        for (const j of outcomeRow){
-            rowDisplayElement = document.createElement("td");
-            rowDisplayElement.textContent = j;
-            rowDisplay.appendChild(rowDisplayElement);
-        };
-
-        let gfdOutcome = document.createElement("td")
-        gfdOutcome.textContent = computegfd(i+spells,gameSeed)
-        rowDisplay.appendChild(gfdOutcome)
-
-        outcomeTable.appendChild(rowDisplay);
-    };
+    }
 };
 
 function planFtHoF() {
     computeAndDisplayRows(spellsCastTotal.valueAsNumber,lookaheadLength.valueAsNumber,hasDF.checked,seed.value);
+    console.log([si.checked,rb.checked,di.value])  
 };
 // updateButton.addEventListener("click",computeAndDisplayRows(spellsCastTotal,lookaheadLength,hasDF));
