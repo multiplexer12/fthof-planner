@@ -18,9 +18,7 @@ function grabSeed(decodedSavefile){
 }
 
 function importSavePrompt() {
-    let save = prompt("Paste your save here")
-    let decoded = decodeSave(save)
-
+    const decoded = decodeSave(prompt("Paste your save here"))
     let grimoireData = grabSeed(decoded)
     seed.value = grimoireData[0]
     spellsCastTotal.value = grimoireData[1]
